@@ -1,15 +1,19 @@
 using Microsoft.EntityFrameworkCore;
 using MultiTenantInventory.API.Tenancy;
-using MultiTenantInventory.DAL.Data;
-using MultiTenantInventory.DAL.Interfaces;
+using MultiTenantInventory.BLL.Interfaces;
 using MultiTenantInventory.BLL.Mapping;
 using MultiTenantInventory.BLL.Services;
+using MultiTenantInventory.DAL.Data;
+using MultiTenantInventory.DAL.Interfaces;
 using MultiTenantInventory.DAL.Repositories;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddAutoMapper(cfg => { }, typeof(TenantProfile));
+
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IProductService, ProductService>();
 
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
