@@ -1,0 +1,11 @@
+@MultiTenantInventory.API_HostAddress = http://localhost:5150
+
+GET {{MultiTenantInventory.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{MultiTenantInventory.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
