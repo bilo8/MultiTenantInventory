@@ -2,8 +2,17 @@ using Microsoft.EntityFrameworkCore;
 using MultiTenantInventory.API.Tenancy;
 using MultiTenantInventory.DAL.Data;
 using MultiTenantInventory.DAL.Interfaces;
+using MultiTenantInventory.BLL.Mapping;
+using MultiTenantInventory.BLL.Services;
+using MultiTenantInventory.DAL.Repositories;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddAutoMapper(cfg => { }, typeof(TenantProfile));
+
+builder.Services.AddScoped<ITenantRepository, TenantRepository>();
+builder.Services.AddScoped<ITenantService, TenantService>();
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ITenantProvider, HeaderTenantProvider>();
@@ -24,6 +33,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 app.UseHttpsRedirection();
