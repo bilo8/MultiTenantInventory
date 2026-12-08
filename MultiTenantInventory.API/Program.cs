@@ -1,4 +1,16 @@
+using Microsoft.EntityFrameworkCore;
+using MultiTenantInventory.API.Tenancy;
+using MultiTenantInventory.DAL.Data;
+using MultiTenantInventory.DAL.Interfaces;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ITenantProvider, HeaderTenantProvider>();
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Add services to the container.
 
